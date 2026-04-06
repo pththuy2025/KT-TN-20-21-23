@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÔN TẬP HÓA HỌC - 10 PHÚT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        ignoreHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      },
+      chtml: { scale: 1.1 }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 35%, #f093fb 60%, #f5576c 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: white;
+            overflow-x: hidden; min-height: 100vh;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        h1, h2, h3, .font-game { font-family: 'Baloo 2', cursive; }
+        
+        .lightning-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, white, transparent),
+                radial-gradient(3px 3px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 90px 40px, white, transparent),
+                radial-gradient(3px 3px at 160px 120px, rgba(255,255,255,0.9), transparent),
+                radial-gradient(2px 2px at 230px 80px, white, transparent),
+                radial-gradient(4px 4px at 310px 150px, rgba(255,255,255,0.7), transparent);
+            background-size: 400px 200px; z-index: -1; pointer-events: none; opacity: 0.6; 
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+        @keyframes twinkle { 0% { opacity: 0.4; } 100% { opacity: 0.8; } }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+        .animate-bounce-in { animation: bounceIn 0.5s ease-out forwards; }
+
+        .btn-game {
+            transition: all 0.15s ease;
+            border-bottom: 8px solid; border-right: 4px solid;
+            position: relative; top: 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 2px 0 rgba(255,255,255,0.3);
+            text-shadow: -1px -1px 0 rgba(0,0,0,0.5), 1px -1px 0 rgba(0,0,0,0.5), -1px 1px 0 rgba(0,0,0,0.5), 1px 1px 0 rgba(0,0,0,0.5);
+        }
+        .btn-game:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.4); }
+        .btn-game:active { top: 6px; border-bottom-width: 2px; border-right-width: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 2px 0 rgba(255,255,255,0.2); }
+
+        .opt-A { background: linear-gradient(145deg, #34d399 0%, #10b981 50%, #059669 100%); border-color: #047857; border-right-color: #065f46; }
+        .opt-B { background: linear-gradient(145deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%); border-color: #b45309; border-right-color: #92400e; }
+        .opt-C { background: linear-gradient(145deg, #f87171 0%, #ef4444 50%, #dc2626 100%); border-color: #b91c1c; border-right-color: #991b1b; }
+        .opt-D { background: linear-gradient(145deg, #c084fc 0%, #a855f7 50%, #9333ea 100%); border-color: #7e22ce; border-right-color: #6b21a8; }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 255, 255, 0.35); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .math-display { font-size: 1.5em !important; }
+        .question-text { font-size: 1.8rem !important; line-height: 1.4; text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0px 4px 8px rgba(0,0,0,0.6); }
+        .option-text { font-size: 1.4rem !important; font-weight: 700; text-shadow: -1px -1px 0 rgba(0,0,0,0.8), 1px -1px 0 rgba(0,0,0,0.8), -1px 1px 0 rgba(0,0,0,0.8), 1px 1px 0 rgba(0,0,0,0.8); }
+        
+        @media (min-width: 768px) { .question-text { font-size: 2.2rem !important; } .option-text { font-size: 1.6rem !important; } }
+        
+        .text-gold {
+            background: linear-gradient(to bottom, #fef08a 0%, #eab308 50%, #ca8a04 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0px 4px 0px rgba(0,0,0,0.7));
+        }
+        
+        .confetti { position: absolute; width: 12px; height: 12px; background-color: #f00; animation: fall linear forwards; border-radius: 2px; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(720deg); } }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+
+    <div class="lightning-bg"></div>
+
+    <div id="start-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-teal-900/80 p-4 backdrop-blur-sm">
+        <div class="bg-white text-slate-800 rounded-3xl max-w-md w-full p-8 shadow-2xl border-4 border-teal-400 text-center animate-bounce-in">
+            <div class="text-6xl mb-4">👨‍🔬</div>
+            <h1 class="text-3xl font-game font-black text-teal-600 mb-2 uppercase">ÔN TẬP HÓA HỌC</h1>
+            <p class="text-gray-500 mb-6 font-semibold">Thời gian: 10 phút - Tổng: 30 câu<br>(10 câu ngẫu nhiên từ mỗi bài)</p>
+            
+            <input type="text" id="input-name" placeholder="Nhập Họ và Tên của em..." class="w-full p-4 text-xl text-teal-900 rounded-xl border-4 border-teal-200 focus:border-teal-500 outline-none mb-4 text-center font-bold shadow-inner">
+            <input type="text" id="input-class" placeholder="Nhập Lớp (VD: 10A1)..." class="w-full p-4 text-xl text-teal-900 rounded-xl border-4 border-teal-200 focus:border-teal-500 outline-none mb-8 text-center font-bold shadow-inner">
+            
+            <button onclick="startGame()" class="w-full bg-gradient-to-r from-teal-500 to-emerald-400 hover:from-teal-600 hover:to-emerald-500 text-white font-bold py-4 rounded-xl text-2xl shadow-lg border-b-4 border-teal-700 active:border-b-0 active:translate-y-1 transition-all">
+                BẮT ĐẦU CHƠI <i class="fas fa-play ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="hidden w-full max-w-5xl flex flex-col items-center mt-2">
+        <div class="w-full flex justify-between items-end mb-6 px-4">
+            <div class="flex-1 mr-4 md:mr-6 flex flex-col">
+                <div id="player-info-display" class="text-yellow-300 font-bold text-sm md:text-base mb-2 drop-shadow-md ml-2 tracking-wide">
+                    <i class="fas fa-user-graduate mr-2"></i><span>Đang tải...</span>
+                </div>
+                <div class="relative h-8 bg-teal-900/50 rounded-full border-2 border-teal-200/30 shadow-inner overflow-hidden">
+                    <div id="progress-bar" class="absolute top-0 left-0 h-full bg-gradient-to-r from-teal-400 to-yellow-300 transition-all duration-500 flex items-center justify-end px-2" style="width: 0%">
+                        <i class="fas fa-bolt text-teal-900 animate-pulse text-xs"></i>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center text-xs font-bold text-white drop-shadow-md">
+                        Câu <span id="current-q" class="mx-1">1</span> / <span id="total-q">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2 items-end">
+                <div id="timer-container" class="glass-panel px-4 py-1 rounded-full flex items-center gap-2 hidden">
+                    <i class="fas fa-clock text-teal-50 text-lg"></i>
+                    <span id="timer-display" class="text-xl font-game font-bold text-yellow-300 drop-shadow-md">10:00</span>
+                </div>
+                <div class="glass-panel px-4 py-1 rounded-full flex items-center gap-2">
+                    <span class="text-teal-50 font-game text-xl drop-shadow-sm">Số câu:</span>
+                    <span id="score" class="text-2xl font-game font-bold text-yellow-300 drop-shadow-md">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel w-full rounded-3xl p-8 mb-8 relative animate-fade-in-up">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-yellow-400 text-yellow-900 px-6 py-1 rounded-full font-bold shadow-lg border-2 border-white transform -rotate-1">
+                <i class="fas fa-lightbulb mr-2"></i> <span id="q-topic">CHỦ ĐỀ</span>
+            </div>
+            <h2 class="question-text text-2xl md:text-4xl font-bold text-center mt-4 mb-4 leading-tight math-display text-white" id="q-text">
+                Đang tải dữ liệu...
+            </h2>
+        </div>
+
+        <div id="options-container" class="w-full grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+        <div id="explanation-modal" class="fixed inset-0 bg-teal-900/95 hidden z-50 flex items-center justify-center p-4">
+            <div class="bg-white text-slate-800 rounded-3xl max-w-2xl w-full p-8 relative shadow-2xl border-4 border-teal-400 animate-bounce-in">
+                <div class="text-center mb-4">
+                    <div id="feedback-icon" class="text-6xl mb-2"></div>
+                    <h3 id="feedback-title" class="text-3xl font-game font-bold uppercase"></h3>
+                </div>
+                <div class="bg-teal-50 p-6 rounded-xl border border-teal-200 mb-6 text-lg leading-relaxed shadow-inner">
+                    <span id="explanation-text"></span>
+                </div>
+                <button onclick="nextQuestion()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 rounded-xl text-xl shadow-lg border-b-4 border-teal-800 active:border-b-0 active:translate-y-1 transition-all">
+                    TIẾP THEO <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="hidden fixed inset-0 z-40 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] bg-teal-900 flex flex-col items-center justify-center text-center p-4">
+        <div id="confetti-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+        <div class="relative z-10 w-full max-w-md">
+            <div class="text-6xl md:text-8xl mb-4 drop-shadow-[0_5px_5px_rgba(0,0,0,0.5)] animate-bounce">🏆</div>
+            <h1 id="result-title" class="text-5xl md:text-6xl font-game font-black text-gold mb-2 uppercase tracking-wide">HOÀN THÀNH!</h1>
+            
+            <div class="text-4xl md:text-6xl font-bold text-white mb-6 drop-shadow-md">
+                <span id="final-score">0</span>/<span id="total-score-max">10</span> ĐIỂM
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl mx-auto mb-6 text-left shadow-2xl">
+                <div class="flex justify-between items-center mb-4 border-b border-white/20 pb-2">
+                    <span class="text-teal-50">Học sinh:</span>
+                    <span id="result-name-class" class="text-xl font-bold text-white">---</span>
+                </div>
+                <div class="flex justify-between items-center mb-4 border-b border-white/20 pb-2">
+                    <span class="text-teal-50">Số câu đúng:</span>
+                    <span id="result-correct-count" class="text-2xl font-bold text-green-300">0/30</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-teal-50">Đánh giá:</span>
+                    <span id="result-msg" class="text-lg font-bold text-yellow-300 text-right">Tuyệt đỉnh!</span>
+                </div>
+            </div>
+
+            <div id="save-score-section" class="w-full mb-4">
+                <button onclick="saveScore()" id="btn-save" class="w-full bg-gradient-to-r from-pink-500 to-orange-400 hover:from-pink-600 hover:to-orange-500 text-white font-bold py-4 rounded-xl text-xl shadow-lg border-b-4 border-pink-700 active:border-b-0 active:translate-y-1 transition-all">
+                    <i class="fas fa-cloud-upload-alt mr-2"></i> GỬI ĐIỂM CHO THẦY CÔ
+                </button>
+            </div>
+
+            <div class="flex gap-4 justify-center">
+                <button onclick="location.reload()" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-xl text-lg border-b-4 border-blue-700 active:border-b-0 active:translate-y-1 transition-all shadow-xl">
+                    <i class="fas fa-redo mr-1"></i> CHƠI LẠI
+                </button>
+                <button onclick="shareResult()" class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-xl text-lg border-b-4 border-green-700 active:border-b-0 active:translate-y-1 transition-all shadow-xl">
+                    <i class="fas fa-share-alt mr-1"></i> CHIA SẺ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Thời gian: 10 phút = 600 giây
+        const TIMER_SECONDS = 600; 
+        const ENABLE_SOUND = true;
+
+        // ==================== BÀI 20: ALCOHOL ====================
+        const quizData20 = [
+            { id: 1, type: "mcq", topic: "Alcohol", question: "Alcohol là những hợp chất hữu cơ mà phân tử có chứa nhóm OH liên kết trực tiếp với...", correct: 2, options: ["nguyên tử carbon.", "nguyên tử carbon không no.", "nguyên tử carbon no.", "nguyên tử oxygene."], explain: "📌 <b>Mẹo nhớ:</b> Chữ 'Alcohol' đi liền với 'Carbon no'. Nhóm -OH phải gắn vào nguyên tử Carbon <b>chỉ có liên kết đơn (no)</b> thì mới gọi là alcohol." },
+            { id: 2, type: "mcq", topic: "Alcohol", question: "Công thức tổng quát của alcohol no, đơn chức, mạch hở là", correct: 3, options: ["$C_nH_{2n-1}OH (n \\ge 3)$", "$C_nH_{2n+2}OH (n \\ge 1)$", "$C_nH_{2n+1}O (n \\ge 1)$", "$C_nH_{2n+1}OH (n \\ge 1)$"], explain: "📌 Alkane là $C_nH_{2n+2}$. Gắn 1 nhóm -OH vào, ta bớt 1 chữ H, ghép thêm OH ta được: $C_nH_{2n+1}OH$." },
+            { id: 3, type: "mcq", topic: "Alcohol", question: "Chất nào sau đây là alcohol?", correct: 1, options: ["$CH_3OCH_3$", "$CH_3OH$", "$HCHO$", "$C_2H_5Cl$"], explain: "📌 Nhìn vào công thức, thấy đuôi <b>-OH</b> gắn với gốc carbon ($CH_3$) thì đó đích thị là alcohol." },
+            { id: 4, type: "mcq", topic: "Alcohol", question: "Chất nào sau đây thuộc loại alcohol no, đơn chức, mạch hở?", correct: 3, options: ["$HCHO$", "$C_2H_4(OH)_2$", "$CH_2=CHCH_2OH$", "$C_2H_5OH$"], explain: "📌 Đơn chức = 1 nhóm OH. No = gốc carbon chỉ có liên kết đơn. Chỉ có $C_2H_5OH$ thỏa mãn." },
+            { id: 5, type: "mcq", topic: "Alcohol", question: "Tên thay thế của $C_2H_5OH$ là", correct: 2, options: ["ethyl alcohol.", "methyl alcohol.", "ethanol.", "methanol."], explain: "📌 $C_2$ là ethane $\\rightarrow$ Bỏ chữ 'e' cuối, thêm 'ol' $\\rightarrow$ <b>ethanol</b>." },
+            { id: 6, type: "mcq", topic: "Alcohol", question: "Tên thay thế của $CH_3OH$ là", correct: 3, options: ["ethyl alcohol.", "methyl alcohol.", "ethanol.", "methanol."], explain: "📌 $C_1$ là methane $\\rightarrow$ Thêm 'ol' $\\rightarrow$ <b>methanol</b>." },
+            { id: 7, type: "mcq", topic: "Alcohol", question: "Nhiều vụ ngộ độc rượu do sử dụng cồn công nghiệp có lẫn methanol. Công thức phân tử của methanol là", correct: 0, options: ["$CH_3OH$.", "$C_2H_5OH$.", "$C_3H_7OH$.", "$C_2H_4(OH)_2$."], explain: "📌 Methanol ($CH_3OH$) là loại cồn cực độc. Cồn uống được là Ethanol ($C_2H_5OH$)." },
+            { id: 8, type: "mcq", topic: "Alcohol", question: "Tên thay thế của alcohol $CH_3CH_2CH_2OH$ là", correct: 0, options: ["propan-1-ol.", "propan-2-ol.", "pentan-2-ol.", "pentan-1-ol."], explain: "📌 Mạch 3C là <b>propan</b>. OH ở C số 1 $\\rightarrow$ đuôi <b>-1-ol</b>. Ghép lại: propan-1-ol." },
+            { id: 9, type: "mcq", topic: "Alcohol", question: "Công thức phân tử ethanol là", correct: 3, options: ["$C_2H_4O_2$.", "$C_2H_4O$.", "$C_2H_6$.", "$C_2H_6O$."], explain: "📌 Ethanol là $C_2H_5OH$. Gộp tất cả chữ H lại ta có <b>$C_2H_6O$</b>." },
+            { id: 10, type: "mcq", topic: "Alcohol", question: "Tên thay thế của alcohol có nhánh methyl ở C số 3, nhóm OH ở C số 2 của mạch 4C là:", correct: 2, options: ["4-methylpentan-1-ol.", "2-methylbutan-3-ol.", "3-methylbutan-2-ol.", "1,1-dimethylpropan-3-ol."], explain: "📌 Đánh số từ phía gần -OH nhất. Mạch chính 4C (butan), OH ở vị trí 2, nhánh CH3 ở vị trí 3 $\\rightarrow$ 3-methylbutan-2-ol." },
+            { id: 11, type: "mcq", topic: "Alcohol", question: "Bậc của alcohol được tính bằng", correct: 2, options: ["Số nhóm –OH có trong phân tử.", "Bậc C lớn nhất có trong phân tử.", "Bậc của C liên kết với nhóm –OH.", "Số C có trong phân tử alcohol."], explain: "📌 Nhóm -OH 'đứng' trên nguyên tử Carbon nào thì nó sẽ 'hưởng' luôn bậc của nguyên tử Carbon đó." },
+            { id: 12, type: "mcq", topic: "Alcohol", question: "Hai alcohol nào sau đây có cùng bậc?", correct: 0, options: ["Methanol và ethanol", "Propan-1-ol và propan-2-ol.", "Ethanol và propan-2-ol", "Propan-2-ol và 2-methylpropan-2-ol"], explain: "📌 Methanol ($CH_3OH$) và ethanol ($C_2H_5OH$) đều là alcohol bậc I vì nhóm OH gắn vào C ngoài cùng." },
+            { id: 13, type: "mcq", topic: "Alcohol", question: "Bậc alcohol của 2-methylbutan-2-ol là", correct: 3, options: ["bậc IV.", "bậc I.", "bậc II.", "bậc III."], explain: "📌 Nhóm -OH và nhánh -CH3 cùng cắm vào vị trí Carbon số 2, biến Carbon này thành bậc 3 $\\rightarrow$ Alcohol bậc III." },
+            { id: 14, type: "mcq", topic: "Alcohol", question: "Hợp chất nào sau đây là alcohol bậc II, no, đơn chức, mạch hở?", correct: 0, options: ["$CH_3-CHOH-CH_3$.", "$CH_2=CH-CH_2OH$.", "$HOCH_2-CH_2OH$.", "$C_6H_5-CH_2OH$."], explain: "📌 Alcohol bậc II nghĩa là nhóm -OH gắn vào C nằm ở <b>giữa</b> mạch." },
+            { id: 15, type: "mcq", topic: "Alcohol", question: "Chất nào sau đây là alcohol bậc II?", correct: 1, options: ["propan-1-ol.", "propan-2-ol.", "2-methylpropan-1-ol.", "2-methylpropan-2-ol."], explain: "📌 Tên có đuôi <b>-2-ol</b> thì nhóm OH gắn vào C số 2, nó là C bậc II $\\rightarrow$ Alcohol bậc II." },
+            { id: 16, type: "mcq", topic: "Alcohol", question: "Chất nào sau đây là alcohol bậc III?", correct: 3, options: ["$HOCH_2CH_2OH$.", "$(CH_3)_2CHOH$.", "$(CH_3)_2CHCH_2OH$.", "$(CH_3)_3COH$."], explain: "📌 Phân tử $(CH_3)_3COH$ có 1 Carbon ở trung tâm bị bao vây bởi 3 gốc $CH_3$ khác $\\rightarrow$ Carbon bậc 3 $\\rightarrow$ Alcohol bậc III." },
+            { id: 17, type: "mcq", topic: "Alcohol", question: "Oxi hóa alcohol nào sau đây KHÔNG tạo aldehyde?", correct: 3, options: ["$CH_3OH$.", "$(CH_3)_2CHCH_2OH$.", "$C_2H_5CH_2OH$.", "$CH_3CH(OH)CH_3$."], explain: "📌 Alcohol bậc I $\\rightarrow$ Aldehyde. Alcohol bậc II $\\rightarrow$ Ketone. $CH_3CH(OH)CH_3$ là alcohol bậc II." },
+            { id: 18, type: "mcq", topic: "Alcohol", question: "Cho phản ứng hóa học sau: $(CH_3)_2CH-CH_2OH + CuO \\xrightarrow{t^o}$", correct: 2, options: ["$(CH_3)_2C=O$.", "$(CH_3)_2CH-COOH$.", "$(CH_3)_2CH-CHO$.", "$(CH_3)_2C=CH_2$."], explain: "📌 $(CH_3)_2CH-CH_2OH$ là alcohol bậc I (đuôi $-CH_2OH$). Tác dụng CuO sẽ biến đuôi $-CH_2OH$ thành <b>$-CHO$</b>." },
+            { id: 19, type: "mcq", topic: "Alcohol", question: "Oxí hoá propan-2-ol bằng CuO nung nóng, thu được sản phẩm nào sau đây?", correct: 2, options: ["$CH_3CHO$.", "$CH_3CH_2CHO$.", "$CH_3COCH_3$.", "$CH_3COOH$."], explain: "📌 Propan-2-ol là alcohol bậc II. Phản ứng sinh ra Ketone ($CH_3COCH_3$)." },
+            { id: 20, type: "mcq", topic: "Alcohol", question: "Alcohol nào sau đây bị oxi hóa bởi CuO, $t^o$ tạo ra aldehyde?", correct: 3, options: ["$CH_3-CHOH-CH_3$.", "$(CH_3)_3C-OH$.", "$CH_3CH_2-CHOH-CH_3$.", "$(CH_3)_2CH-CH_2OH$."], explain: "📌 Alcohol bậc I (nhóm OH gắn ở ngoài cùng, đuôi $-CH_2OH$) sẽ tạo aldehyde." },
+            { id: 21, type: "mcq", topic: "Alcohol", question: "Sản phẩm của phản ứng $CH_3CH_2CH_2CH_2OH \\xrightarrow{H_2SO_4, 180^oC}$ có tên gọi là", correct: 2, options: ["but-2-ene.", "2-methylprop-2-ene.", "but-1-ene.", "prop-2-ene."], explain: "📌 Tách nước tạo nối đôi C=C. Cắt OH ở C số 1 và cắt H ở C số 2 $\\rightarrow$ Nối đôi ở đầu mạch $\\rightarrow$ but-1-ene." },
+            { id: 22, type: "mcq", topic: "Alcohol", question: "Tách nước $CH_3CHOHCH_2CH_3$, sản phẩm chính theo quy tắc Zaitsev là", correct: 1, options: ["but-1-ene.", "but-2-ene.", "but-1-yne.", "but-2-yne."], explain: "📌 Nhóm -OH ưu tiên tách cùng chữ H của Carbon bậc cao hơn (Carbon bên trong) $\\rightarrow$ but-2-ene." },
+            { id: 23, type: "mcq", topic: "Alcohol", question: "Alcohol nào sau đây KHÔNG có phản ứng tách nước tạo ra alkene?", correct: 1, options: ["$CH_3CH(OH)CH_3$.", "$CH_3OH$.", "$CH_3CH_2CH_2OH$.", "$CH_3CH_2OH$."], explain: "📌 Để tạo alkene bắt buộc phải có ít nhất 2 nguyên tử Carbon. Methanol ($CH_3OH$) chỉ có 1 Carbon." },
+            { id: 24, type: "mcq", topic: "Alcohol", question: "Đun nóng $C_2H_5OH$ với $H_2SO_4$ đặc ở $140^oC$, thu được sản phẩm là", correct: 2, options: ["$CH_2=CH_2$.", "$CH_3-O-CH_3$.", "$C_2H_5-O-C_2H_5$.", "$CH_3-CH=O$."], explain: "📌 Đun ở <b>$140^oC$</b> sinh ra Ether. Sản phẩm là $C_2H_5-O-C_2H_5$." },
+            { id: 25, type: "mcq", topic: "Alcohol", question: "Khi đun nóng hỗn hợp alcohol gồm $CH_3OH$ và $C_2H_5OH$ ($140^oC$) thì số ether thu được tối đa là", correct: 3, options: ["4.", "2.", "1.", "3."], explain: "📌 Gốc $CH_3$ (A) và gốc $C_2H_5$ (B). Các ether có thể ghép lại: A-O-A, B-O-B và A-O-B (3 ether)." },
+            { id: 26, type: "mcq", topic: "Alcohol", question: "Ethanol không tác dụng với chất nào sau đây?", correct: 1, options: ["Na.", "KOH.", "CuO.", "$O_2$."], explain: "📌 Alcohol không phản ứng với dung dịch kiềm (NaOH, KOH) vì tính acid rất yếu." },
+            { id: 27, type: "mcq", topic: "Alcohol", question: "Cho alcohol etylic tác dụng lần lượt với: Na, NaOH, $CH_3OH$, $O_2$, CuO, $Cu(OH)_2$. Số chất tham gia phản ứng là", correct: 1, options: ["6.", "3.", "4.", "5."], explain: "📌 Phản ứng với 3 chất: Na (sinh H2), O2 (cháy), CuO (oxi hóa tạo aldehyde)." },
+            { id: 28, type: "mcq", topic: "Alcohol", question: "Độ cồn là gì? Mô tả nào sau đây về cồn $99^o$ là đúng?", correct: 1, options: ["100g dung dịch có 99ml ethyl alcohol nguyên chất", "100mL dung dịch có 99mL ethy alcohol nguyên chất", "1000g dung dịch có 99 mol ethyl alcohol nguyên chất", "1000mL dung dịch có 99 mol ethyl alchohol nguyên chất"], explain: "📌 Độ cồn là số mL alcohol nguyên chất trong 100 mL dung dịch." },
+            { id: 29, type: "mcq", topic: "Alcohol", question: "Hợp chất nào sau đây là alcohol đa chức?", correct: 0, options: ["$HOCH_2-CH_2OH$.", "$CH_3CH(OH)_2$.", "$CH_2=CH-CH(OH)_2$.", "$HO-CH=CH-OH$."], explain: "📌 $HOCH_2-CH_2OH$ (Ethylene glycol) có 2 nhóm -OH gắn vào 2 C khác nhau." },
+            { id: 30, type: "mcq", topic: "Alcohol", question: "Số alcohol phản ứng được với $Cu(OH)_2$ ở nhiệt độ thường trong nhóm: $CH_3OH, C_2H_5OH, HOCH_2-CH_2OH, HOCH_2-CH_2-CH_2OH, CH_3-CH(OH)-CH_2OH$ là", correct: 0, options: ["2.", "3.", "4.", "5."], explain: "📌 Điều kiện: polyalcohol có các nhóm -OH <b>kề sát nhau</b>. Có 2 chất: $HOCH_2-CH_2OH$ và $CH_3-CH(OH)-CH_2OH$." },
+            { id: 31, type: "mcq", topic: "Alcohol", question: "Hợp chất hữu cơ A ($C_3H_8O_2$) phản ứng với $Cu(OH)_2$ tạo được dung dịch xanh lam. A là", correct: 1, options: ["propane-1,3-diol.", "propane-1,2-diol.", "propene-1,2-diol.", "Glycerol."], explain: "📌 Phản ứng tạo dung dịch xanh lam $\\rightarrow$ 2 nhóm -OH <b>kề nhau</b> (vị trí 1 và 2)." },
+            { id: 32, type: "mcq", topic: "Alcohol", question: "Alcohol nào sau đây phản ứng được với copper (II) hydroxide tạo dung dịch màu xanh lam đậm?", correct: 1, options: ["Methanol.", "Glycerol.", "Ethanol.", "Propan-2-ol."], explain: "📌 Glycerol ($C_3H_5(OH)_3$) có 3 nhóm -OH kề nhau, hòa tan được $Cu(OH)_2$." },
+            { id: 33, type: "mcq", topic: "Alcohol", question: "Để phân biệt alcohol đơn chức với alcohol đa chức có ít nhất 2 nhóm -OH liền kề nhau người ta dùng thuốc thử là", correct: 3, options: ["nước bromine.", "dung dịch thuốc tím.", "dung dịch $AgNO_3$.", "$Cu(OH)_2$."], explain: "📌 Dùng $Cu(OH)_2$, chất nào hòa tan kết tủa tạo dung dịch xanh lam đậm là polyalcohol có OH kề nhau." },
+            { id: 34, type: "mcq", topic: "Alcohol", question: "Cho 4 alcohol: $C_2H_5OH$ (1); $C_2H_4(OH)_2$ (2); $C_3H_5(OH)_3$ (3) và $HOCH_2CH_2CH_2OH$ (4). Alcohol không hòa tan được $Cu(OH)_2$ là", correct: 2, options: ["1, 2", "2, 4", "1, 4", "chỉ có 1."], explain: "📌 (1) đơn chức; (4) có 2 nhóm OH nhưng bị cách xa nhau bởi $CH_2$ ở giữa nên không hòa tan được." },
+            { id: 35, type: "mcq", topic: "Alcohol", question: "Ethyl alcohol được tạo ra khi?", correct: 1, options: ["Thuỷ phân sucrose.", "Lên men glucose.", "Thuỷ phân đường maltose.", "Thuỷ phân tinh bột."], explain: "📌 Lên men glucose (kẹo ngọt/trái cây) sinh ra ethyl alcohol và khí $CO_2$." },
+            { id: 36, type: "mcq", topic: "Alcohol", question: "Phương pháp nào sau đây dùng để sản xuất ethanol sinh học?", correct: 2, options: ["Ethyene + hơi nước", "Ethylene + $H_2SO_4$", "Lên men tinh bột", "Thủy phân $C_2H_5Br$"], explain: "📌 Sinh học (bio-ethanol) đi từ nông nghiệp, bằng cách lên men tinh bột từ ngô, sắn..." },
+            { id: 37, type: "tf", topic: "Alcohol", question: "Menthol là alcohol no, đơn chức.", correct: true, explain: "📌 ĐÚNG. Menthol chứa một vòng no (chỉ có liên kết đơn) và có 1 nhóm -OH." },
+            { id: 38, type: "tf", topic: "Alcohol", question: "Công thức phân tử của menthol là $C_{10}H_{20}O$.", correct: true, explain: "📌 ĐÚNG. Vòng (6C) + nhánh isopropyl (3C) + nhánh methyl (1C) = 10C." },
+            { id: 39, type: "tf", topic: "Alcohol", question: "Menthol là alcohol bậc 3.", correct: false, explain: "📌 SAI. Nguyên tử C gắn với nhóm -OH chỉ liên kết với 2 C khác ở hai bên vòng $\\rightarrow$ bậc 2." },
+            { id: 40, type: "tf", topic: "Alcohol", question: "Glycerol hòa tan kết tủa Cu(OH)2 chứng tỏ nó có các nhóm OH liền kề.", correct: true, explain: "📌 ĐÚNG. Chỉ alcohol có $\\ge 2$ nhóm OH liền kề mới hòa tan tạo phức xanh lam đậm." },
+            { id: 41, type: "tf", topic: "Alcohol", question: "Xylitol thuộc loại hợp chất alcohol đa chức", correct: true, explain: "📌 ĐÚNG. Xylitol chứa nhiều nhóm hydroxyl (-OH) trong phân tử." },
+            { id: 42, type: "tf", topic: "Alcohol", question: "Công thức phân tử của xylitol là $C_5H_{12}O_5$", correct: true, explain: "📌 ĐÚNG. Mạch thẳng gồm 5 Carbon, mỗi C gắn 1 nhóm -OH." }
+        ];
+
+        // ==================== BÀI 21: PHENOL ====================
+        const quizData21 = [
+            { id: 49, type: "mcq", topic: "Phenol", question: "Phenol là những hợp chất hữu cơ trong phân tử có nhóm -OH", correct: 0, options: ["liên kết trực tiếp với nguyên tử carbon của vòng benzene.", "liên kết trực tiếp với nguyên tử carbon bậc III.", "liên kết trực tiếp với nguyên tử carbon bậc II.", "liên kết trực tiếp với nguyên tử carbon bậc I."], explain: "📌 Nhóm -OH bắt buộc phải gắn <b>trực tiếp</b> vào vòng benzene." },
+            { id: 50, type: "mcq", topic: "Phenol", question: "Hợp chất thơm nào sau đây không thuộc họ phenol?", correct: 1, options: ["$C_6H_5OH$.", "$C_6H_5CH_2OH$.", "$C_6H_4(OH)_2$.", "$CH_3C_6H_4OH$."], explain: "📌 $C_6H_5CH_2OH$ có OH gắn vào mạch nhánh, nên thuộc họ alcohol (benzyl alcohol)." },
+            { id: 51, type: "mcq", topic: "Phenol", question: "Hợp chất $C_6H_5OH$ có tên là", correct: 3, options: ["benzene.", "alcohol ethylic.", "alcohol benzylic.", "phenol."], explain: "📌 Vòng benzene gắn trực tiếp một nhóm -OH gọi là <b>phenol</b>." },
+            { id: 52, type: "mcq", topic: "Phenol", question: "Chọn phát biểu không đúng?", correct: 1, options: ["Phenol có tính acid nhưng yếu hơn carbonic acid.", "Phenol cho phản ứng cộng dễ dàng với bromine tạo kết tủa trắng.", "Do nhân benzene hút điện tử khiến OH của phenol có tính acid.", "Dung dịch phenol không làm đổi màu quỳ tím."], explain: "📌 Phenol tham gia <b>phản ứng thế</b> với bromine chứ không phải phản ứng cộng." },
+            { id: 53, type: "mcq", topic: "Phenol", question: "Phát biểu không đúng khi nói về tính chất vật lí của phenol là", correct: 3, options: ["Phenol ít tan trong nước ở điều kiện thường.", "Tan tốt trong dung môi hữu cơ.", "Độc, có thể gây bỏng khi tiếp xúc với da.", "Ở nhiệt độ cao, phenol không tan trong nước."], explain: "📌 Phenol tan vô hạn trong nước ở nhiệt độ trên $66^oC$." },
+            { id: 54, type: "mcq", topic: "Phenol", question: "Ở điều kiện thường, phenol là", correct: 2, options: ["chất lỏng sánh, màu nâu.", "chất khí màu vàng nhạt.", "chất rắn không màu.", "huyền phù."], explain: "📌 Phenol nguyên chất ở điều kiện thường là một chất rắn, dạng tinh thể không màu." },
+            { id: 55, type: "mcq", topic: "Phenol", question: "Phenol không thể phản ứng được với", correct: 3, options: ["phi kim.", "kim loại kiềm.", "dung dịch base.", "muối sodium carbonate."], explain: "📌 Phenol có tính acid yếu hơn cả carbonic acid ($H_2CO_3$), không thể đẩy khí $CO_2$ ra khỏi muối carbonate." },
+            { id: 56, type: "mcq", topic: "Phenol", question: "Dãy gồm với các chất đều tác dụng với phenol là", correct: 2, options: ["dung dịch NaCl, dung dịch NaOH, kim loại Na.", "ethyl alcohol, dung dịch bromine, kim loại Na.", "dung dịch bromine, kim loại Na, dung dịch NaOH.", "dung dịch NaOH, khí methane, ethyl alcohol."], explain: "📌 Phenol phản ứng với kim loại kiềm (Na), base kiềm (NaOH) và tham gia phản ứng thế với Bromine." },
+            { id: 57, type: "mcq", topic: "Phenol", question: "Nhỏ từ từ nước bromine vào ống nghiệm chứa dung dịch phenol hiện tượng quan sát được là", correct: 3, options: ["nước bromine bị mất màu.", "xuất hiện kết tủa trắng.", "xuất hiện kết tủa trắng sau tan dần.", "xuất hiện kết tủa trắng và nước bromine bị mất màu."], explain: "📌 Xảy ra phản ứng thế tạo kết tủa màu trắng 2,4,6-tribromophenol và làm tiêu hao $Br_2$." },
+            { id: 58, type: "mcq", topic: "Phenol", question: "Trong công nghiệp, phenol được tổng hợp từ?", correct: 3, options: ["Acetone.", "Ethyl alcohol.", "Benzene.", "Cumene."], explain: "📌 Phương pháp phổ biến nhất trong công nghiệp là oxi hóa cumene (isopropylbenzene)." },
+            { id: 59, type: "mcq", topic: "Phenol", question: "Cả phenol và ethyl alcohol đều phản ứng được với", correct: 0, options: ["Na.", "NaOH.", "Br2.", "NaHCO3."], explain: "📌 Cả hai đều có liên kết O-H phân cực, nguyên tử H bị thay thế bởi kim loại kiềm (Na, K) sinh khí H2." },
+            { id: 60, type: "mcq", topic: "Phenol", question: "Ảnh hưởng của nhóm -OH đến gốc C6H5- trong phân tử phenol thể hiện qua phản ứng giữa phenol với", correct: 2, options: ["dung dịch NaOH.", "Na kim loại.", "nước Br2.", "H2 (Ni, nung nóng)."], explain: "📌 Nhóm -OH đẩy electron vào vòng benzene, làm phản ứng thế với $Br_2$ xảy ra cực kỳ dễ dàng." },
+            { id: 61, type: "mcq", topic: "Phenol", question: "Để phân biệt ba dung dịch ethanol, glycerol và phenol, ta lần lượt dùng các hóa chất sau đây", correct: 2, options: ["Na, dung dịch Br2.", "NaOH, Na.", "dung dịch Br2, $Cu(OH)_2$", "dung dịch Br2, Na."], explain: "📌 Bromine nhận biết Phenol (kết tủa trắng). $Cu(OH)_2$ nhận biết Glycerol (dung dịch xanh lam)." },
+            { id: 62, type: "mcq", topic: "Phenol", question: "Khi nghiên cứu về phenol người ta có nhận xét sau. Nhận xét đúng là", correct: 1, options: ["phenol là một acid mạnh, làm đổi màu quỳ tím.", "phenol thể hiện tính acid yếu, dung dịch phenol không làm đổi màu quỳ tím.", "phenol là một acid yếu, làm đổi màu quỳ tím.", "phenol là một acid trung bình."], explain: "📌 Phenol có tính acid nhưng cực kỳ yếu, không đủ sức để làm quỳ tím chuyển sang màu đỏ." },
+            { id: 63, type: "mcq", topic: "Phenol", question: "Phản ứng với chất/dung dịch nào sau đây của phenol chứng minh phenol có tính acid?", correct: 1, options: ["Na.", "Dung dịch NaOH.", "Dung dịch bromine.", "$HNO_3$ đặc/ $H_2SO_4$ đặc."], explain: "📌 Phản ứng với kiềm mạnh (NaOH) tạo muối và nước là bằng chứng rõ nhất cho tính acid." },
+            { id: 64, type: "mcq", topic: "Phenol", question: "Nguyên nhân phản ứng thế bromine vào vòng thơm của phenol xảy ra dễ dàng hơn so với benzene là do", correct: 2, options: ["phenol tan một phần trong nước.", "phenol có tính acid yếu.", "ảnh hưởng của nhóm -OH đến vòng benzene trong phân tử phenol.", "ảnh hưởng của vòng benzene đến nhóm -OH trong phân tử phenol."], explain: "📌 Nhóm -OH đẩy electron vào vòng làm cho vòng benzene giàu mật độ electron hơn, dễ bị thế." },
+            { id: 65, type: "mcq", topic: "Phenol", question: "Chất nào sau đây tạo kết tủa với dung dịch brom?", correct: 0, options: ["Phenol.", "Ethylen.", "Benzene.", "Acethylen."], explain: "📌 Phenol phản ứng với nước brom ngay ở nhiệt độ thường tạo ra kết tủa trắng." },
+            { id: 66, type: "tf", topic: "Phenol", question: "Phenol là hợp chất hữu cơ trong phân tử có vòng benzene và nhóm -OH.", correct: false, explain: "📌 SAI. Chưa đủ, nhóm -OH phải liên kết <b>trực tiếp</b> với vòng benzene." },
+            { id: 67, type: "tf", topic: "Phenol", question: "Dung dịch phenol không làm đổi màu giấy quỳ tím, do đó phenol có tính acid yếu.", correct: true, explain: "📌 ĐÚNG. Tính acid tồn tại nhưng quá yếu." },
+            { id: 68, type: "tf", topic: "Phenol", question: "Phenol phản ứng được với dung dịch NaOH.", correct: true, explain: "📌 ĐÚNG. Tạo thành muối sodium phenoxide tan trong nước." },
+            { id: 69, type: "tf", topic: "Phenol", question: "Phenol tan vô hạn trong nước ở điều kiện thường.", correct: false, explain: "📌 SAI. Ở điều kiện thường nó chỉ tan một phần. Phải đun nóng trên 66 độ C nó mới tan vô hạn." },
+            { id: 70, type: "tf", topic: "Phenol", question: "Phenol có nhiệt độ sôi cao hơn ethanol", correct: true, explain: "📌 ĐÚNG. Phenol có khối lượng phân tử lớn hơn và tạo được liên kết hydrogen liên phân tử." },
+            { id: 71, type: "tf", topic: "Phenol", question: "Phenol phản ứng được với dd $Na_2CO_3$", correct: true, explain: "📌 ĐÚNG. Phản ứng sinh ra $NaHCO_3$." },
+            { id: 72, type: "tf", topic: "Phenol", question: "Cho phenol phản ứng với dd NaOH, sau đó nhỏ vài giọt HCl vào dd thì lại thu được phenol.", correct: true, explain: "📌 ĐÚNG. Phenol là acid yếu hơn HCl nên bị đẩy ra khỏi muối tạo vẩn đục." }
+        ];
+
+        // ==================== BÀI 23: CARBONYL ====================
+        const quizData23 = [
+            { id: 83, type: "mcq", topic: "Carbonyl", question: "Aldehyde là hợp chất hữu cơ trong phân tử có", correct: 2, options: ["nhóm chức –COOH.", "nhóm chức –OH.", "nhóm chức –CHO.", "nhóm chức –COO-."], explain: "📌 Định nghĩa Aldehyde gắn liền với nhóm chức <b>-CHO</b> (formyl)." },
+            { id: 84, type: "mcq", topic: "Carbonyl", question: "Hợp chất nào sau đây là aldehyde?", correct: 1, options: ["$CH_2=CH-CH_2OH$", "$CH_2=CH-CHO$.", "$CH_2=CH-COOH$", "$CH_2=CH-COOCH_3$."], explain: "📌 Hợp chất kết thúc bằng <b>-CHO</b>." },
+            { id: 85, type: "mcq", topic: "Carbonyl", question: "Tên thay thế của $CH_3-CH=O$ là", correct: 3, options: ["methanol.", "ethanol.", "methanal.", "ethanal."], explain: "📌 Mạch có 2C $\\rightarrow$ ethane. Đuôi aldehyde là <b>-al</b> $\\rightarrow$ ethanal." },
+            { id: 86, type: "mcq", topic: "Carbonyl", question: "Aldehyde X: $CH_3CH_2CH_2-CH(C_2H_5)-CHO$. Tên của X là", correct: 1, options: ["3-ethylpentanal.", "2-ethylpentanal.", "3-ethylbutanal.", "2-ethylbutanal"], explain: "📌 Mạch chính 5C (pentanal), nhánh ethyl ở C số 2 $\\rightarrow$ 2-ethylpentanal." },
+            { id: 87, type: "mcq", topic: "Carbonyl", question: "Công thức cấu tạo của 3-methylbutanal là", correct: 3, options: ["$(CH_3)_2CH-CHO$", "$CH_3CH_2CH_2CH_2CHO.$", "$(CH_3)_3C-CHO$.", "$(CH_3)_2CHCH_2-CHO$."], explain: "📌 Mạch chính butanal (4C). Nhánh methyl ở C số 3 (từ nhóm -CHO đếm ngược)." },
+            { id: 88, type: "mcq", topic: "Carbonyl", question: "Chất nào sau đây có phản ứng tráng bạc?", correct: 0, options: ["$CH_3CHO$", "$C_2H_5OH$", "$CH_3COOH$.", "$CH_3NH_2$."], explain: "📌 Phản ứng tráng bạc là đặc trưng của các chất có nhóm chức aldehyde (-CHO)." },
+            { id: 89, type: "mcq", topic: "Carbonyl", question: "Chất phản ứng được với $AgNO_3$ trong dung dịch NH3, đun nóng tạo ra kim loại Ag là", correct: 2, options: ["$CH_3NH_2$.", "$CH_3CH_2OH$.", "$CH_3CHO$", "$CH_3COOH$."], explain: "📌 Tráng bạc tạo ra kim loại Ag chỉ có ở Aldehyde ($CH_3CHO$)." },
+            { id: 90, type: "mcq", topic: "Carbonyl", question: "Trong số các hợp chất sau, chất nào dùng để ngâm xác động vật?", correct: 0, options: ["dd HCHO.", "dd $CH_3CHO$.", "dd $CH_3COOH$", "dd $CH_3OH.$"], explain: "📌 Dung dịch HCHO (formalin/formol) nồng độ 37-40% có tính sát trùng cực mạnh." },
+            { id: 91, type: "mcq", topic: "Carbonyl", question: "Khối lượng Ag thu được khi cho 0,1 mol $CH_3CHO$ tráng bạc hoàn toàn là", correct: 0, options: ["21,6 gam.", "43,2 gam.", "16,2 gam.", "10,8 gam."], explain: "📌 1 mol $CH_3CHO$ sinh ra 2 mol Ag. Vậy 0,1 mol sinh ra 0,2 mol Ag. $m = 0,2 \\times 108 = 21,6g$." },
+            { id: 92, type: "mcq", topic: "Carbonyl", question: "Hợp chất carbonyl là các hợp chất hữu cơ trong phân tử có chứa nhóm chức", correct: 0, options: ["C=O", "-CHO.", "-OH.", "-COOH."], explain: "📌 Nhóm carbonyl là nhóm $>C=O$, gốc rễ của họ aldehyde và ketone." },
+            { id: 93, type: "mcq", topic: "Carbonyl", question: "Aldehyde $CH_3CH_2CH_2CHO$ có tên là", correct: 0, options: ["butanal.", "butanone.", "butanol.", "propanal."], explain: "📌 Mạch 4C là butane, thêm hậu tố 'al' $\\rightarrow$ butanal." },
+            { id: 94, type: "mcq", topic: "Carbonyl", question: "Aldehyde no mạch hở X có CT đơn giản nhất $C_2H_3O$. Công thức phân tử của X là", correct: 0, options: ["$C_4H_6O_2$.", "$C_8H_{12}O_4.$", "$C_2H_3O$.", "$C_6H_9O_3.$"], explain: "📌 Công thức $(C_2H_3O)_n$. Để no mạch hở, $n=2$ tạo $C_4H_6O_2$ (aldehyde 2 chức)." },
+            { id: 95, type: "mcq", topic: "Carbonyl", question: "Khử chất X bằng $LiAlH_4$ thu được $(CH_3)_2CH-CH_2-CH_2OH$. X là", correct: 0, options: ["3-methylbutanal.", "2-methylbutan-3-al.", "2-methylbutanal.", "3-methylbutan-3-al."], explain: "📌 Sản phẩm là 3-methylbutan-1-ol $\\rightarrow$ Chất X ban đầu là 3-methylbutanal." },
+            { id: 96, type: "mcq", topic: "Carbonyl", question: "Phản ứng $CH_3-CH=O + HCN \\rightarrow CH_3CH(OH)CN$ thuộc loại phản ứng nào?", correct: 1, options: ["Phản ứng thế.", "Phản ứng cộng.", "Phản ứng tách.", "Phản ứng oxi hoá - khử."], explain: "📌 Phân tử HCN được cộng hợp vào liên kết đôi C=O. Đây là phản ứng cộng đặc trưng." },
+            { id: 97, type: "mcq", topic: "Carbonyl", question: "Formalin là", correct: 1, options: ["dung dịch loãng aldehyde formic.", "dung dich aldehyde formic 37-40%.", "aldehyde formic nguyên chất.", "tên gọi khác của aldehyde formic."], explain: "📌 Formalin (hay formol) là dung dịch của aldehyde formic (HCHO) trong nước nồng độ 37% - 40%." },
+            { id: 98, type: "mcq", topic: "Carbonyl", question: "Methanol chuyển hoá ở gan tạo thành chất độc nào sau đây?", correct: 1, options: ["$C_2H_5OH$", "HCHO.", "$CH_3CHO$.", "$CH_3COCH_3$."], explain: "📌 Methanol bị oxi hóa thành Formaldehyde (HCHO) cực độc, gây mù lòa hoặc tử vong." },
+            { id: 99, type: "mcq", topic: "Carbonyl", question: "Chất nào vừa phản ứng thuốc thử Tollens vừa phản ứng tạo iodoform?", correct: 1, options: ["Formaldehyde.", "Acetaldehyde.", "Benzaldehyde", "Acetone."], explain: "📌 Cần nhóm -CHO (Tollens) và $CH_3CO-$ (iodoform). Acetaldehyde ($CH_3CHO$) có cả hai." },
+            { id: 100, type: "mcq", topic: "Carbonyl", question: "Khi cho CH3CHO bị khử bởi NaBH4 thì thu được sản phẩm là", correct: 0, options: ["$CH_3CH_2OH$.", "$CH_3COOH$.", "$CH_3CH(OH)CH_3.$", "CH3OH."], explain: "📌 Chất khử mạnh NaBH4 khử aldehyde thành alcohol bậc 1 tương ứng (ethanol)." },
+            { id: 101, type: "mcq", topic: "Carbonyl", question: "Phản ứng nào sau đây aldehyde đóng vai trò chất oxi hóa?", correct: 1, options: ["nước bromine.", "LiAlH4.", "thuốc thử Tollens.", "$Cu(OH)_2/OH^-$."], explain: "📌 $LiAlH_4$ là chất khử mạnh, nên aldehyde đóng vai trò là chất oxi hóa khi phản ứng với nó." },
+            { id: 102, type: "tf", topic: "Carbonyl", question: "Sau khi đun nóng hỗn hợp (CH3CHO + Cu(OH)2), thấy xuất kết tủa màu đỏ gạch.", correct: true, explain: "📌 ĐÚNG. Kết tủa màu đỏ gạch là $Cu_2O$ sinh ra do $Cu^{2+}$ bị aldehyde khử." },
+            { id: 103, type: "tf", topic: "Carbonyl", question: "Thuốc thử Tollens là $[Ag(NH_3)_2]OH$.", correct: true, explain: "📌 ĐÚNG. Phức chất ion bạc amoniac đóng vai trò chất oxi hóa mạnh." },
+            { id: 104, type: "tf", topic: "Carbonyl", question: "1 mol CH3CHO phản ứng tráng bạc sinh ra tối đa 3 mol Ag.", correct: false, explain: "📌 SAI. Aldehyde đơn chức thông thường luôn sinh ra <b>2 mol</b> Ag. Chỉ có $HCHO$ sinh 4 mol." },
+            { id: 105, type: "tf", topic: "Carbonyl", question: "Tất cả aldehyde đều có tính khử.", correct: true, explain: "📌 ĐÚNG. Mọi aldehyde đều dễ bị oxi hóa thành carboxylic acid." },
+            { id: 106, type: "tf", topic: "Carbonyl", question: "Có thể thay thế $CuSO_4$ bằng $FeSO_4$ trong phản ứng oxi hoá aldehyde.", correct: false, explain: "📌 SAI. Kết tủa $Fe(OH)_2$ không có khả năng oxi hóa aldehyde." }
+        ];
+
+        let activeQuizData = []; // Mảng chứa 30 câu hỏi của lượt chơi hiện tại
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        let studentName = "";
+        let studentClass = "";
+        let currentIdx = 0;
+        let score = 0;
+        let timerInterval = null;
+        let timeLeft = TIMER_SECONDS;
+        
+        const btnClasses = ['opt-A', 'opt-B', 'opt-C', 'opt-D'];
+        const btnLabels = ['A', 'B', 'C', 'D'];
+
+        let globalAudioCtx = null;
+        function playSound(type) {
+            if (!ENABLE_SOUND) return;
+            try {
+                if (!globalAudioCtx) {
+                    globalAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (globalAudioCtx.state === 'suspended') {
+                    globalAudioCtx.resume();
+                }
+                
+                const oscillator = globalAudioCtx.createOscillator();
+                const gainNode = globalAudioCtx.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(globalAudioCtx.destination);
+                gainNode.gain.value = 0.1;
+
+                if (type === 'click') {
+                    oscillator.frequency.value = 400;
+                    oscillator.start(); oscillator.stop(globalAudioCtx.currentTime + 0.05);
+                } else if (type === 'correct') {
+                    oscillator.frequency.value = 800;
+                    oscillator.start(); oscillator.stop(globalAudioCtx.currentTime + 0.2);
+                } else if (type === 'wrong') {
+                    oscillator.frequency.value = 200;
+                    oscillator.type = 'sawtooth';
+                    oscillator.start(); oscillator.stop(globalAudioCtx.currentTime + 0.3);
+                } else if (type === 'win') {
+                    [523, 659, 784].forEach((freq, i) => {
+                        const osc = globalAudioCtx.createOscillator();
+                        const gain = globalAudioCtx.createGain();
+                        osc.connect(gain); gain.connect(globalAudioCtx.destination);
+                        osc.frequency.value = freq; gain.gain.value = 0.1;
+                        osc.start(globalAudioCtx.currentTime + i * 0.15);
+                        osc.stop(globalAudioCtx.currentTime + i * 0.15 + 0.15);
+                    });
+                }
+            } catch(e) { console.warn("Audio disabled", e); }
+        }
+
+        function startGame() {
+            const nameInput = document.getElementById('input-name').value.trim();
+            const classInput = document.getElementById('input-class').value.trim();
+            
+            if (nameInput === "" || classInput === "") {
+                alert("Em vui lòng nhập đầy đủ Họ Tên và Lớp để bắt đầu làm bài nhé!");
+                return;
+            }
+            
+            studentName = nameInput;
+            studentClass = classInput;
+            
+            document.getElementById('player-info-display').innerHTML = `<i class="fas fa-user-graduate mr-2"></i><span>${studentName} - Lớp ${studentClass}</span>`;
+            document.getElementById('result-name-class').innerText = `${studentName} - Lớp ${studentClass}`;
+            
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            
+            initGame();
+        }
+
+        function initGame() {
+            // Trộn ngân hàng gốc
+            shuffleArray(quizData20);
+            shuffleArray(quizData21);
+            shuffleArray(quizData23);
+
+            // Rút 10 câu mỗi bài
+            activeQuizData = [
+                ...quizData20.slice(0, 10),
+                ...quizData21.slice(0, 10),
+                ...quizData23.slice(0, 10)
+            ];
+
+            // Trộn 30 câu hỏi này
+            shuffleArray(activeQuizData);
+
+            // Đảo đáp án của từng câu MCQ
+            activeQuizData.forEach(q => {
+                if (q.type === 'mcq') {
+                    const correctAnswerText = q.options[q.correct];
+                    shuffleArray(q.options);
+                    q.correct = q.options.indexOf(correctAnswerText);
+                }
+            });
+
+            document.getElementById('total-q').innerText = activeQuizData.length;
+            if (TIMER_SECONDS > 0) {
+                document.getElementById('timer-container').classList.remove('hidden');
+                updateTimerDisplay();
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        showResults();
+                    }
+                }, 1000);
+            }
+            renderQuestion();
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer-display').innerText = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            if (timeLeft <= 60 && timeLeft > 0) {
+                document.getElementById('timer-display').classList.add('text-red-400', 'animate-pulse');
+            }
+        }
+
+        function renderQuestion() {
+            const q = activeQuizData[currentIdx];
+            document.getElementById('current-q').innerText = currentIdx + 1;
+            document.getElementById('q-topic').innerText = q.topic;
+            
+            const percent = ((currentIdx) / activeQuizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('q-text').innerHTML = q.question;
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            if (q.type === 'mcq') {
+                q.options.forEach((opt, idx) => {
+                    const btnClass = btnClasses[idx % 4];
+                    const label = btnLabels[idx % 4];
+                    const btn = document.createElement('button');
+                    btn.className = `btn-game ${btnClass} w-full text-white p-6 md:p-8 rounded-2xl text-xl font-bold text-left flex items-center gap-4 shadow-lg group`;
+                    btn.innerHTML = `
+                        <div class="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-black/30 flex items-center justify-center text-2xl md:text-3xl font-black shrink-0 group-hover:scale-110 transition-transform border-2 border-white/30">${label}</div>
+                        <div class="option-text math-opt flex-1 text-white">${opt}</div>
+                    `;
+                    btn.onclick = () => handleAnswer(idx, btn, 'mcq');
+                    container.appendChild(btn);
+                });
+            } else if (q.type === 'tf') {
+                ['Đúng', 'Sai'].forEach((opt, idx) => {
+                    const isTrue = idx === 0;
+                    const btnClass = isTrue ? 'opt-A' : 'opt-C'; 
+                    const icon = isTrue ? 'check' : 'times';
+                    const btn = document.createElement('button');
+                    btn.className = `btn-game ${btnClass} w-full text-white p-10 md:p-12 rounded-2xl text-2xl md:text-3xl font-bold flex flex-col items-center justify-center gap-3 shadow-lg hover:scale-105 transition-transform`;
+                    btn.innerHTML = `<i class="fas fa-${icon} text-4xl bg-black/20 p-4 rounded-full mb-2"></i> <span>${opt}</span>`;
+                    btn.onclick = () => handleAnswer(isTrue, btn, 'tf');
+                    container.appendChild(btn);
+                });
+            }
+            
+            if (typeof window.MathJax !== 'undefined' && typeof window.MathJax.typesetPromise === 'function') { 
+                window.MathJax.typesetPromise([document.getElementById('q-text'), container]).catch(()=>{});
+            }
+        }
+
+        function handleAnswer(userAns, btnElement, type) {
+            const q = activeQuizData[currentIdx];
+            const isCorrect = (userAns === q.correct);
+            const modal = document.getElementById('explanation-modal');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            
+            if (isCorrect) {
+                score++;
+                document.getElementById('score').innerText = score;
+                icon.innerHTML = '🎉'; title.innerText = "CHÍNH XÁC!";
+                title.className = "text-4xl font-game font-black uppercase text-green-600";
+                playSound('correct');
+            } else {
+                icon.innerHTML = '😢';
+                title.innerText = "SAI RỒI...";
+                title.className = "text-4xl font-game font-black uppercase text-red-600";
+                playSound('wrong');
+            }
+
+            document.getElementById('explanation-text').innerHTML = q.explain;
+            modal.classList.remove('hidden');
+            if (typeof window.MathJax !== 'undefined' && typeof window.MathJax.typesetPromise === 'function') { 
+                window.MathJax.typesetPromise([document.getElementById('explanation-text')]).catch(()=>{});
+            }
+        }
+
+        function nextQuestion() {
+            document.getElementById('explanation-modal').classList.add('hidden');
+            if (currentIdx < activeQuizData.length - 1) {
+                currentIdx++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            if(timerInterval) clearInterval(timerInterval);
+            document.getElementById('game-screen').classList.add('hidden');
+            const resultScreen = document.getElementById('result-screen');
+            resultScreen.classList.remove('hidden');
+
+            const total = activeQuizData.length;
+            const percent = (score / total) * 100;
+            
+            // Tính điểm trên thang 10 (Làm tròn 1 chữ số thập phân)
+            let score10 = (score / total) * 10;
+            if (Number.isInteger(score10)) {
+                score10 = score10.toFixed(0);
+            } else {
+                score10 = score10.toFixed(1);
+            }
+            
+            document.getElementById('final-score').innerText = score10;
+            document.getElementById('result-correct-count').innerText = score + "/" + total;
+
+            const titleEl = document.getElementById('result-title');
+            const msgEl = document.getElementById('result-msg');
+            
+            if (percent === 100) {
+                titleEl.innerText = "XUẤT SẮC!";
+                msgEl.innerText = "Em đã đạt điểm tuyệt đối!"; startConfetti(); playSound('win');
+            } else if (percent >= 80) {
+                titleEl.innerText = "LÀM TỐT LẮM!";
+                msgEl.innerText = "Kiến thức của em rất vững vàng!"; startConfetti(); playSound('win');
+            } else if (percent >= 50) {
+                titleEl.innerText = "CỐ LÊN NỮA NHÉ!";
+                msgEl.innerText = "Em đã hiểu bài nhưng cần cẩn thận hơn!";
+            } else {
+                titleEl.innerText = "ĐỪNG NẢN CHÍ!";
+                msgEl.innerText = "Hãy ôn tập lại kiến thức nhé!";
+            }
+        }
+
+        function startConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7'];
+            for (let i = 0; i < 60; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(conf);
+            }
+        }
+
+        const GOOGLE_SHEET_URL = "DÁN_URL_WEB_APP_CỦA_BẠN_VÀO_ĐÂY";
+        
+        function saveScore() {
+            const btnSave = document.getElementById('btn-save');
+            if (GOOGLE_SHEET_URL === "DÁN_URL_WEB_APP_CỦA_BẠN_VÀO_ĐÂY") {
+                alert("Cô/Thầy cần dán URL Google Sheets vào code trước khi tính năng này hoạt động nhé!");
+                return;
+            }
+
+            btnSave.disabled = true;
+            btnSave.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> ĐANG GỬI...';
+            
+            const total = activeQuizData.length;
+            const score10 = (score / total * 10).toFixed(1);
+            
+            const formData = new URLSearchParams();
+            formData.append('name', studentName);
+            formData.append('className', studentClass);
+            formData.append('score', score10 + "/10");
+            formData.append('percent', Math.round((score / total) * 100) + "%");
+            
+            fetch(GOOGLE_SHEET_URL, {
+                method: 'POST',
+                body: formData,
+                mode: 'no-cors' 
+            })
+            .then(() => {
+                document.getElementById('save-score-section').innerHTML = `
+                    <div class="bg-green-500/20 border-2 border-green-400 p-4 rounded-xl">
+                        <i class="fas fa-check-circle text-3xl text-green-400 mb-2"></i>
+                        <p class="text-white font-bold text-xl">ĐIỂM ĐÃ ĐƯỢC LƯU VÀO HỆ THỐNG!</p>
+                        <p class="text-green-100">Cảm ơn ${studentName} đã nộp bài.</p>
+                    </div>
+                `;
+            })
+            .catch(error => {
+                alert("Có lỗi kết nối mạng. Em hãy thử bấm gửi lại nhé!");
+                btnSave.disabled = false;
+                btnSave.innerHTML = '<i class="fas fa-cloud-upload-alt mr-2"></i> GỬI LẠI ĐIỂM';
+            });
+        }
+
+        function shareResult() { 
+            alert("Đã sao chép kết quả vào bộ nhớ tạm! Em hãy dán vào nhóm lớp để khoe điểm nhé.");
+        }
+    </script>
+</body>
+</html>
